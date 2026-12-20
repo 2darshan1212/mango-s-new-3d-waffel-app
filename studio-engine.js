@@ -829,7 +829,7 @@ const B3_EASE = {
 };
 const B3_LAYOUT = {
   waffle: {
-    1: [[0, 0.845, 0, 0.88]],
+    1: [[0, 0.822, 0, 0.88]],
     2: [[-0.40, 0.812, 0.06, 0.84], [0.40, 0.812, -0.05, 0.84]],
     3: [[0, 0.930, -0.16, 0.82], [-0.50, 0.790, 0.26, 0.78], [0.50, 0.790, 0.24, 0.78]]
   },
@@ -928,7 +928,8 @@ function b3syncScoops(THREE, names){
     }
     const mat = b3scoopMaterial(THREE, name);
     const seed = (kind === "waffle" ? 1.3 : 3.4) + i * (kind === "waffle" ? 2.7 : 4.2);
-    const geo = b3scoopGeo(THREE, seed);
+    const sharp = /chocolate|choco|nutella|brownie|oreo/i.test(String(name));
+    const geo = b3scoopGeo(THREE, seed, sharp);
     geo.userData.b3cached = true;
     const m = new THREE.Mesh(geo, mat);
     m.position.copy(toPos); m.rotation.set(rot[0], rot[1], rot[2]);

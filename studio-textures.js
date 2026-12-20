@@ -158,8 +158,8 @@ function b3vnoise(x, y, z, sd){
   const y0 = x00 + (x10 - x00) * uy, y1 = x01 + (x11 - x01) * uy;
   return y0 + (y1 - y0) * uz;
 }
-function b3scoopGeo(THREE, seed){
-  const k = "s" + seed;
+function b3scoopGeo(THREE, seed, sharp){
+  const k = "s" + seed + (sharp ? "x" : "");
   if (b3scoopCache[k]) return b3scoopCache[k];
   const R = 0.52;
   const g = new THREE.SphereGeometry(R, 48, 32);
@@ -174,10 +174,16 @@ function b3scoopGeo(THREE, seed){
     const r1 = 1 - Math.abs(b3vnoise(nx * 9, ny * 9, nz * 9, sd + 7));
     const r2 = 1 - Math.abs(b3vnoise(nx * 20, ny * 20, nz * 20, sd + 19));
     let d = 0.095 * (r1 - 0.55) + 0.048 * (r2 - 0.55);
+    if (sharp){
+      const r3 = 1 - Math.abs(b3vnoise(nx * 32, ny * 32, nz * 32, sd + 53));
+      d += 0.040 * (r3 - 0.55);
+    }
+    /* fine grain everywhere: breaks the cloth look without touching the silhouette */
+    d += 0.006 * b3vnoise(nx * 45, ny * 45, nz * 45, sd + 61);
     /* the sweep of the scoop: ridges wrapping around the ball with a slight twist */
     const az = Math.atan2(nz, nx);
     const sweep = Math.sin(az * 3.1 + ny * 2.4 + seed * 0.7) * (0.55 + 0.45 * b3vnoise(nx * 4.2, ny * 4.2, nz * 4.2, sd + 41));
-    d += 0.020 * sweep;
+    d += 0.012 * sweep;
     /* barely any low-frequency lobe: just enough that it is not a perfect ball */
     d += 0.010 * b3vnoise(nx * 1.35 + 3.1, ny * 1.35 - 1.7, nz * 1.35 + 0.6, sd + 31);
     /* the pulled-away crest of a real scoop */
@@ -186,10 +192,10 @@ function b3scoopGeo(THREE, seed){
     d = Math.max(-0.10, Math.min(0.10, d));
     v.multiplyScalar(1 + d);
     /* pressed-down base: compress everything below -0.35R with a soft blend */
-    const cut = -R * 0.35;
+    const cut = -R * 0.30;
     if (v.y < cut){
-      const t = Math.min(1, (cut - v.y) / (R * 0.30));
-      const flat = cut - (cut - v.y) * 0.32;
+      const t = Math.min(1, (cut - v.y) / (R * 0.26));
+      const flat = cut - (cut - v.y) * 0.22;
       v.y = v.y + (flat - v.y) * t;
     }
     p.setXYZ(i, v.x, v.y, v.z);
