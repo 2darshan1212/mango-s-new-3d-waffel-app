@@ -461,7 +461,6 @@ body:has(#main.b3-open) .toast.on{transform:translateY(0)}
 :root[data-theme="dark"] .b3sizecard,
 :root[data-theme="dark"] .b3sauce,
 :root[data-theme="dark"] .b3topping,
-:root[data-theme="dark"] .b3slot,
 :root[data-theme="dark"] .b3flavor,
 :root[data-theme="dark"] .b3savedrow{background:#182430;color:#e7eef5;border-color:#2b3743;box-shadow:none}
 :root[data-theme="dark"] .b3basecard.on,
@@ -500,8 +499,6 @@ body:has(#main.b3-open) .toast.on{transform:translateY(0)}
 :root[data-theme="dark"] .b3sub,
 :root[data-theme="dark"] .b3mininote,
 :root[data-theme="dark"] .b3slotinfo small,
-:root[data-theme="dark"] .b3flavor .fp,
-:root[data-theme="dark"] .b3flavor .cnt,
 :root[data-theme="dark"] .b3maxmsg,
 :root[data-theme="dark"] .b3eyebrow{color:#a9bac9}
 :root[data-theme="dark"] .b3basecard .tx small,
@@ -521,7 +518,8 @@ body:has(#main.b3-open) .toast.on{transform:translateY(0)}
 :root[data-theme="dark"] .b3histbtn{color:#c9d7e4}
 :root[data-theme="dark"] .b3base{color:#c9d7e4}
 :root[data-theme="dark"] .b3slot.empty{color:#7d8fa1}
-:root[data-theme="dark"] .b3stpbtn{color:#dbe6f0;background:#243040;border-color:#33414f}
+:root[data-theme="dark"] .b3stpbtn{color:#fff;background:#2b3743;border-color:#45586c}
+:root[data-theme="dark"] .b3stpbtn:disabled{opacity:.45}
 :root[data-theme="dark"] .b3flavor.has{color:#ffd27a}
 :root[data-theme="dark"] .b3rline .rl small,
 :root[data-theme="dark"] .b3plabel{color:#93a5b6}
@@ -561,3 +559,9 @@ body:has(#main.b3-open) .toast.on{transform:translateY(0)}
 :root[data-theme="dark"] input[type="number"]{background:#182430;color:#e7eef5;border-color:#2b3743}
 :root[data-theme="dark"] .statusnote[style]{background:#2a2210!important;color:#ffd27a!important;border:1px solid #4a3a12}
 :root[data-theme="dark"] .b3steps button.has:not(.on):after{color:#57d39b}
+
+/* dark: scoop slot chips keep their flavour colour */
+:root[data-theme="dark"] .b3slot{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.55),transparent 46%),var(--sc,#ffd27a);border-color:#0f1720;box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 -5px 9px rgba(0,0,0,.22)}
+:root[data-theme="dark"] .b3slot.empty{background:#141e29;border:1.5px dashed #2b3743;color:#7d8fa1;box-shadow:none}
+:root[data-theme="dark"] .b3flavor .fp{color:#dbe6f0}
+:root[data-theme="dark"] .b3flavor .cnt{color:#e7eef5}

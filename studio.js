@@ -516,13 +516,10 @@ function b3paintStepBody(){
 
 function b3paintSteps(){
   const box = $("b3steps"); if (!box) return;
-  const has = {
-    base:true,
-    scoops:B.scoops.length > 0,
-    sauce:!!B.sauce,
-    toppings:B.toppings.length > 0,
-    review:false
-  };
+  /* a tick means the step is done: only steps before the current one qualify */
+  const cur = B3_STEPS.findIndex(s => s.id === B.step);
+  const has = {};
+  B3_STEPS.forEach((s, i) => { has[s.id] = i < cur; });
   let btns = box.querySelectorAll("[data-step]");
   if (btns.length !== B3_STEPS.length){
     box.innerHTML = B3_STEPS.map(s => '<button type="button" role="tab" data-step="' + s.id + '" aria-selected="' + (s.id === B.step) + '"' +
