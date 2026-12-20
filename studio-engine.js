@@ -506,9 +506,10 @@ function b3buildWaffleBase(THREE, root){
   const look = B3_BASE_LOOK[B.base] || B3_BASE_LOOK["Cream Waffle"];
   const ripple = b3waffleRipple(THREE);
   const plateMat = b3phys(THREE, 0xfffdf8, 0.22, { clearcoat:0.85, clearcoatRoughness:0.16, envMapIntensity:0.8 });
-  const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.47, 1.30, 0.12, 72), plateMat);
+  /* plate wide enough that the waffle's corners rest on it, not over the edge */
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.82, 1.60, 0.12, 72), plateMat);
   plate.position.y = 0.06; plate.receiveShadow = true; plate.castShadow = true; root.add(plate);
-  const plateRim = new THREE.Mesh(new THREE.TorusGeometry(1.44, 0.035, 10, 80),
+  const plateRim = new THREE.Mesh(new THREE.TorusGeometry(1.79, 0.035, 10, 80),
     b3phys(THREE, 0xffffff, 0.18, { clearcoat:0.9, clearcoatRoughness:0.14 }));
   plateRim.rotation.x = Math.PI / 2; plateRim.position.y = 0.125; plateRim.receiveShadow = true; root.add(plateRim);
   const well = new THREE.Mesh(new THREE.CylinderGeometry(1.03, 1.09, 0.018, 64),
