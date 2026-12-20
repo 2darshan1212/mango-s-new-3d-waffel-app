@@ -162,17 +162,23 @@ function b3addToppingScatter(THREE, root, name, ti, opts){
   const zSquash = o.zSquash || 0.86;
   const low = name.toLowerCase();
   const group = new THREE.Group(); root.add(group);
-  const tops = surface === "sundae" ? (o.scoopTops || []).filter(t => t && typeof t.y === "number") : [];
+  /* With scoops on the dessert, scatter toppings ride the surface of the scoop
+     cluster: each piece sits on a spherical cap around one scoop, so it is on the
+     ice cream instead of on the waffle underneath it. */
+  const tops = (o.scoopTops || []).filter(t => t && typeof t.y === "number");
   const place = (j, rad, extraY) => {
     if (tops.length){
       const c = tops[j % tops.length];
       const sc = c.s || 0.85;
       const a = j * 2.399963 + ti * 1.37 + (j % tops.length) * 1.1;
-      const rr = (0.05 + rad * 0.30) * sc;
+      const R = 0.555 * sc;                      /* scoop surface radius */
+      const pol = 0.10 + rad * 0.86;             /* angle from the scoop's top */
+      const sp2 = Math.sin(pol), cp = Math.cos(pol);
+      const cy = c.y - 0.47 * sc;                /* scoop centre, down from its top */
       return new THREE.Vector3(
-        c.x + Math.cos(a) * rr,
-        c.y + (extraY || 0) - rr * rr * 1.05,
-        c.z + Math.sin(a) * rr * zSquash
+        c.x + Math.cos(a) * R * sp2,
+        cy + R * cp + (extraY || 0) * 0.35,
+        c.z + Math.sin(a) * R * sp2
       );
     }
     const a = j * 2.399963 + ti * 1.37;
@@ -279,8 +285,10 @@ function b3addToppings(THREE, root, cfg){
     const low = name.toLowerCase();
     if (low === "whipped cream"){
       if (tops.length && highTop){
-        const cream = b3whippedCream(THREE, 0.92);
-        cream.position.set(highTop.x * 0.92, highTop.y - 0.08, highTop.z * 0.92);
+        /* perched on the crown of the highest scoop, not sunk into its side */
+        const sc = highTop.s || 0.85;
+        const cream = b3whippedCream(THREE, 0.90 * (sc / 0.82));
+        cream.position.set(highTop.x, highTop.y + 0.01, highTop.z);
         root.add(cream);
       } else {
         const anchor = scoopTops[0] || { x:0, y:topY, z:0 };
@@ -404,17 +412,18 @@ function b3addToppings(THREE, root, cfg){
       const mat = b3phys(THREE, 0xe9a324, 0.15, { clearcoat:1, clearcoatRoughness:0.05, envMapIntensity:1.4, transparent:true, opacity:0.94 });
       if (tops.length){
         tops.slice(0, 3).forEach((t, si) => {
-          const pts = [], sc = t.s || 0.85;
-          for (let j = 0; j <= 14; j++){
-            const u = j / 14, a = u * Math.PI * 3.1 + si * 1.3;
-            const rr = (0.06 + Math.abs(Math.sin(u * Math.PI)) * 0.26) * sc;
+          const sc = t.s || 0.85, R = 0.562 * sc, cy = t.y - 0.47 * sc;
+          const pts = [];
+          for (let j = 0; j <= 16; j++){
+            const u = j / 16, pol = 0.18 + u * 1.02, a = u * Math.PI * 3.4 + si * 1.3;
+            const sp2 = Math.sin(pol), cp = Math.cos(pol);
             pts.push(new THREE.Vector3(
-              t.x + Math.cos(a) * rr,
-              t.y + 0.015 - rr * rr * 0.95 + Math.sin(u * 15) * 0.010,
-              t.z + Math.sin(a) * rr * 0.92
+              t.x + Math.cos(a) * R * sp2,
+              cy + R * cp + 0.018,
+              t.z + Math.sin(a) * R * sp2
             ));
           }
-          const mesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 52, 0.019, 7, false), mat);
+          const mesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 52, 0.023, 7, false), mat);
           mesh.castShadow = true; root.add(mesh);
         });
       } else {
