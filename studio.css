@@ -358,10 +358,10 @@
   .b3basecard,.b3sizecard,.b3sauce,.b3topping,.b3actbtn,.b3navbtn,.b3addbtn,.b3slot{transition:none}
 }
 
-/* toasts sit above the total bar in the studio, never over the price */
-body:has(#main.b3-open) .toast{top:calc(56px + env(safe-area-inset-top));bottom:auto;left:14px;right:auto;
-  max-width:calc(100% - 168px);transform:translateY(-8px);text-align:left;white-space:normal;line-height:1.35}
-body:has(#main.b3-open) .toast.on{transform:translateY(0)}
+/* studio toast: one fixed spot inside the 3D stage, just above its hint line, fading in place */
+body:has(#main.b3-open) .toast,
+body:has(#main.b3-open) .toast.up{top:auto;bottom:var(--toast-gap,150px);left:50%;right:auto;
+  transform:translateX(-50%);max-width:calc(100% - 40px);text-align:center;white-space:normal;line-height:1.35}
 
 /* one way to move between steps: the step bar. total bar only on Review. */
 .b3stepnav{display:none}

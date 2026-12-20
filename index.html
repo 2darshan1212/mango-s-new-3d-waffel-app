@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#132848">
-<meta name="build" content="20 Dec 2026, 10:44 pm IST · build 13">
+<meta name="build" content="20 Dec 2026, 10:54 pm IST · build 14">
 <link rel="apple-touch-icon" sizes="180x180" href="logo/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="MANGO'S">
 <title>MANGO'S — QR order (demo)</title>
@@ -232,12 +232,11 @@
   .poprow .nm{flex:1;font-weight:650}
   .poprow .ct{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
   .poprow .pr{font-weight:800;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
-  .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);background:#12263f;color:#fff;
+  .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,0);background:#12263f;color:#fff;
          font-size:12px;font-weight:600;padding:10px 15px;border-radius:11px;opacity:0;pointer-events:none;
-         transition:all .22s;z-index:40;max-width:330px;text-align:center;line-height:1.4}
-  .toast.on{opacity:1;transform:translate(-50%,0)}
-  .toast.up{bottom:auto;top:14px;transform:translate(-50%,-20px)}
-  .toast.up.on{transform:translate(-50%,0)}
+         transition:opacity .22s ease;z-index:40;max-width:330px;text-align:center;line-height:1.4}
+  .toast.on{opacity:1}
+  .toast.up{bottom:auto;top:14px;transform:translate(-50%,0)}
   .spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;
         border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px;margin-right:6px}
   @keyframes sp{to{transform:rotate(360deg)}}
@@ -599,6 +598,15 @@ let toastTimer = null;
 function toast(msg){
   const t = $("toast"); t.textContent = msg;
   t.classList.toggle("up", !!($("sheet") && $("sheet").classList.contains("on")));
+  /* one fixed spot per screen: inside the 3D stage just above its hint line while building */
+  const inStudio = $("v-build") && $("v-build").classList.contains("on");
+  const hint = document.getElementById("b3hint");
+  if (inStudio && hint){
+    const r = hint.getBoundingClientRect();
+    t.style.setProperty("--toast-gap", Math.round(window.innerHeight - r.top + 8) + "px");
+  } else {
+    t.style.removeProperty("--toast-gap");
+  }
   t.classList.add("on");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2600);
 }
