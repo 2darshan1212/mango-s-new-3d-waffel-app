@@ -132,8 +132,9 @@
 .b3steps button .l{font-size:9.5px;font-weight:800;line-height:1.15;letter-spacing:.1px}
 .b3steps button.on{background:#172d47;color:#fff;box-shadow:0 4px 10px rgba(18,38,63,.2)}
 .b3steps button.on .n{color:#ffc94f;opacity:1}
-.b3steps button.has:not(.on):after{content:"";position:absolute;top:5px;right:7px;width:5px;height:5px;border-radius:50%;
-  background:#f5a623;box-shadow:0 0 0 2px #fffaf2}
+.b3steps button.has:not(.on):after{content:"\2713";position:absolute;top:2px;right:5px;font-size:8px;line-height:1;
+  font-weight:900;color:#2f9e6b;background:none;box-shadow:none}
+.b3steps button.on:after{display:none}
 .b3stepscroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   padding:12px 4px 18px 2px;scroll-padding-bottom:18px;scrollbar-width:thin;scrollbar-color:rgba(180,148,102,.55) transparent}
 .b3stepscroll::-webkit-scrollbar{width:4px}
@@ -559,3 +560,4 @@ body:has(#main.b3-open) .toast.on{transform:translateY(0)}
 :root[data-theme="dark"] .b3steps button.on .n{color:#6b4200}
 :root[data-theme="dark"] input[type="number"]{background:#182430;color:#e7eef5;border-color:#2b3743}
 :root[data-theme="dark"] .statusnote[style]{background:#2a2210!important;color:#ffd27a!important;border:1px solid #4a3a12}
+:root[data-theme="dark"] .b3steps button.has:not(.on):after{color:#57d39b}
