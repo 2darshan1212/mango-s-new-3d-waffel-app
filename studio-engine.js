@@ -1056,7 +1056,7 @@ function b3fit(instant){
     cam.lookAt(center); cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
     for (const c of corners){
       v.copy(c).project(cam);
-      if (Math.abs(v.x) > 0.90 || Math.abs(v.y) > 0.84 || v.z > 1) return false;
+      if (Math.abs(v.x) > 0.95 || Math.abs(v.y) > 0.88 || v.z > 1) return false;
     }
     return true;
   };

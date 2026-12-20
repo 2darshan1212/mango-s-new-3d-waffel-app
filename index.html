@@ -265,6 +265,11 @@
   .iline{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13.5px;color:#12263f}
   .iline .ipr{font-variant-numeric:tabular-nums;font-weight:800;color:#12263f}
   .idet{font-size:11.5px;color:#6b7c8f;font-weight:600;padding-left:2px;line-height:1.5}
+  #v-order .citem{display:block}
+  .shoprow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:#33475c}
+  .shoprow span{flex:1;min-width:0;line-height:1.35}
+  .shoprow span i{font-style:normal;color:var(--muted);font-size:11px}
+  .shoprow input{flex:0 0 auto;width:132px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:12.5px;color:var(--ink);background:#fff}
   .citem .iline{font-size:13px}
 
   .row .tile{width:46px;height:46px;flex:0 0 auto;border-radius:13px;overflow:hidden;box-shadow:0 1px 0 #efe6d4}
@@ -1216,8 +1221,7 @@ function openSettings(){
       '<p class="sub">This key is public by design. Because the owner screen has to read orders with it, anyone who has this key can read the order list, and change a status. That is fine for a demo, not for a live shop.</p></div>' +
     '<p class="photonote">Item photos are sample images (Unsplash License), not Mango\'s own - they get replaced with the shop\'s own photos when they sign up. The 3D food uses sample textures (Pexels License).</p>' +
     '<div class="fld" style="margin-top:14px"><label>Model credits</label>' +
-      '<p class="sub">3D models used under CC BY 4.0 are credited here. Artist names go in as each model is added.</p>' +
-      '<p class="sub" id="modelCredits">Ice Cream Sundae by Discover, licensed CC BY 4.0. Source: sketchfab.com/3d-models/ice-cream-sundae-7fcd555c03de4411a83aa5685fac1b5b. Licence: creativecommons.org/licenses/by/4.0/. Modified: scene props removed, decimated, textures resized and repacked. Waffle and scoops are built in code from sample textures (Pexels License).</p></div>' +
+            '<p class="sub" id="modelCredits">All 3D in this demo is built in code from licensed stock photos (Pexels License): the waffle, the scoops, the sundae glass and the plate. No downloaded 3D model is used.</p></div>' +
     '<button class="btn ghost" id="resetBtn">Reset this demo (clears keys, cart and order on this device)</button>',
     '<button class="btn" id="saveSet">Save</button>' +
     '<button class="btn mango" id="testKey" style="margin-top:8px">Save &amp; test the Groq key</button>' +
