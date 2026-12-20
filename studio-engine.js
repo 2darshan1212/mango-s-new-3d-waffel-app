@@ -938,9 +938,10 @@ function b3syncScoops(THREE, names){
     m.userData.scoop = name; m.userData.slot = i;
     b3.parts.scoops.add(m);
     if (typeof b3addChips === "function") b3addChips(THREE, m, name, seed);
+    /* spawn just above the resting spot: a frozen frame must never look detached */
     const fromPos = toPos.clone();
-    fromPos.y += kind === "waffle" ? 0.30 : 0.24;
-    fromPos.z += 0.05;
+    fromPos.y += 0.05;
+    fromPos.z += 0.03;
     slot = { mesh:m, name, sp, targetScale:sp[3], leaving:false, anim:{ mode:"in", t:0, dur:0.50,
       fromPos, toPos:toPos.clone(), fromScale:0.01, toScale:sp[3] } };
     b3trackPop(slot);
