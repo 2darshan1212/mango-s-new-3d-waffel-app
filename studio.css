@@ -368,3 +368,157 @@ body:has(#main.b3-open) .toast.on{transform:translateY(0)}
 
 /* the step bar must show the current step instantly: no fade between states */
 .b3steps button{transition:none}
+
+/* ========== compact header (phone) ========== */
+@media (max-width:899px){
+  header{padding:10px 14px 11px}
+  .brand{padding-right:48px;gap:10px}
+  .logo{width:40px;height:40px;flex:0 0 40px}
+  .logo img{width:40px;height:40px}
+  .who h1{font-size:18px;letter-spacing:1.4px}
+  .kn{font-size:10px;margin-bottom:0}
+  .tag{margin-top:4px;font-size:8.4px;padding:2px 6px}
+  .gear{top:10px;right:12px}
+}
+
+/* ========== settings rows ========== */
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.setrow b{font-size:13px}
+.seg{display:inline-flex;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;font:700 12px/1 inherit;color:var(--muted);padding:8px 13px;border-radius:8px;cursor:pointer}
+.seg button.on{background:#1b3a5c;color:#fff}
+.shopbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:12px 0}
+.shopbox b{font-size:12.5px}
+.shopbox p{margin:4px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+
+/* ========== dark theme ========== */
+:root[data-theme="dark"]{
+  --cream:#0e1720;--card:#17222e;--ink:#e8eef5;--muted:#95a7b8;--line:#26323e;
+  --mango:#ffb020;--mango-dk:#ffc247;--green:#2ed39a;--red:#ff8a7a;--navy:#1b3a5c;--navy2:#24507a;
+  color-scheme:dark;
+}
+:root[data-theme="dark"] body{background:#080d13}
+:root[data-theme="dark"] .chips,
+:root[data-theme="dark"] .chip,
+:root[data-theme="dark"] .list,
+:root[data-theme="dark"] .aibtn,
+:root[data-theme="dark"] nav,
+:root[data-theme="dark"] .sheet,
+:root[data-theme="dark"] .sheet .foot,
+:root[data-theme="dark"] .citem,
+:root[data-theme="dark"] .bill,
+:root[data-theme="dark"] .ocard,
+:root[data-theme="dark"] .ownerbar,
+:root[data-theme="dark"] .pill,
+:root[data-theme="dark"] .qty button,
+:root[data-theme="dark"] .buildpromo{background:var(--card);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .chips{border-bottom-color:var(--line)}
+:root[data-theme="dark"] .chip{color:var(--ink)}
+:root[data-theme="dark"] .row{border-bottom-color:#1e2833}
+:root[data-theme="dark"] .row:active{background:#1d2937}
+:root[data-theme="dark"] .cathead h3,
+:root[data-theme="dark"] .row .pr,
+:root[data-theme="dark"] .totline.big,
+:root[data-theme="dark"] .otok,
+:root[data-theme="dark"] .aiout .item,
+:root[data-theme="dark"] nav button.on{color:#ffd27a}
+:root[data-theme="dark"] nav button{color:#8fa2b3}
+:root[data-theme="dark"] .totline,
+:root[data-theme="dark"] .oitems{color:#c3d1de}
+:root[data-theme="dark"] .row .add{background:#22303c;color:#ffc247;border-color:#ffb020}
+:root[data-theme="dark"] .pill.on,
+:root[data-theme="dark"] .chip.on{background:#ffb020;color:#2a1a00;border-color:#ffb020}
+:root[data-theme="dark"] .btn{background:#24405c;color:#fff}
+:root[data-theme="dark"] .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .paybox{background:#2a2210;border-color:#4a3a12}
+:root[data-theme="dark"] .paybox b{color:#ffd27a}
+:root[data-theme="dark"] .paybox p{color:#d9c48c}
+:root[data-theme="dark"] .warn{background:#2a1512;border-color:#4a2620;color:#ffb3a3}
+:root[data-theme="dark"] .onote{background:#2a2210;color:#ffd27a}
+:root[data-theme="dark"] .oact.gray{background:#232e3a;color:#b9c8d6}
+:root[data-theme="dark"] .sheet .sh .x{background:#232e3a;color:#c9d7e4}
+:root[data-theme="dark"] .sheet .grab{background:#39485a}
+:root[data-theme="dark"] .toast{background:#e8eef5;color:#12263f}
+:root[data-theme="dark"] .live.demo{background:#2a2210;color:#ffd27a}
+:root[data-theme="dark"] .fld input,
+:root[data-theme="dark"] .fld select{color:var(--ink);background:#111a24;border-color:var(--line)}
+:root[data-theme="dark"] .seg{background:#111a24}
+:root[data-theme="dark"] .seg button.on{background:#ffb020;color:#2a1a00}
+:root[data-theme="dark"] .scanframe{background:#f6f2ea}
+/* 3D build screen */
+:root[data-theme="dark"] #v-build{background:radial-gradient(ellipse at 20% 0%,#131d28 0%,#0f1822 45%,#0b1219 100%)}
+:root[data-theme="dark"] .b3stage:before{background:radial-gradient(circle at 22% 16%,rgba(255,176,32,.18),transparent 62%),radial-gradient(circle at 78% 74%,rgba(23,195,162,.16),transparent 60%),linear-gradient(160deg,#111b26,#0b131b)}
+:root[data-theme="dark"] .b3stage:after{color:rgba(255,255,255,.05)}
+:root[data-theme="dark"] .b3panel{background:rgba(18,27,37,.92);border-color:#26323e}
+:root[data-theme="dark"] .b3steps{background:rgba(20,29,39,.9);border-color:#26323e}
+:root[data-theme="dark"] .b3steps button{color:#c9d7e4}
+:root[data-theme="dark"] .b3steps button.on{background:#ffb020;color:#2a1a00;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .b3basecard,
+:root[data-theme="dark"] .b3sizecard,
+:root[data-theme="dark"] .b3sauce,
+:root[data-theme="dark"] .b3topping,
+:root[data-theme="dark"] .b3slot,
+:root[data-theme="dark"] .b3flavor,
+:root[data-theme="dark"] .b3savedrow{background:#182430;color:#e7eef5;border-color:#2b3743;box-shadow:none}
+:root[data-theme="dark"] .b3basecard.on,
+:root[data-theme="dark"] .b3sizecard.on,
+:root[data-theme="dark"] .b3sauce.on,
+:root[data-theme="dark"] .b3topping.on{background:#243040;border-color:#ffb020;box-shadow:0 0 0 1px #ffb020}
+:root[data-theme="dark"] #v-build small{color:#93a5b6}
+:root[data-theme="dark"] #v-build .tx b,
+:root[data-theme="dark"] .b3stephead h4{color:#e7eef5}
+:root[data-theme="dark"] .b3stephead p,
+:root[data-theme="dark"] .b3eyebrow,
+:root[data-theme="dark"] .b3sect span{color:#93a5b6}
+:root[data-theme="dark"] .b3sect:after{background:linear-gradient(90deg,#2b3743,transparent)}
+:root[data-theme="dark"] .b3foot{background:rgba(18,27,37,.96);border-color:#26323e}
+:root[data-theme="dark"] #b3total{color:#fff}
+:root[data-theme="dark"] .b3tools button{background:rgba(20,29,39,.9);color:#e7eef5;border-color:#33414f}
+:root[data-theme="dark"] .b3tools button:hover{background:#22303c}
+:root[data-theme="dark"] .b3switch{background:#1b2734;border-color:#2b3743}
+:root[data-theme="dark"] .b3switch button{color:#b9c8d6}
+:root[data-theme="dark"] .b3switch button.on{background:#ffb020;color:#2a1a00}
+:root[data-theme="dark"] .b3hint{background:rgba(20,29,39,.86);color:#c9d7e4;border-color:#2b3743}
+:root[data-theme="dark"] .b3histbtn{background:#1b2734;color:#c9d7e4;border-color:#2b3743}
+:root[data-theme="dark"] .b3base{background:rgba(20,29,39,.88);color:#c9d7e4;border-color:#2b3743}
+:root[data-theme="dark"] .b3rline{border-bottom-color:#1e2833}
+:root[data-theme="dark"] .b3rline .rl{color:#e7eef5}
+:root[data-theme="dark"] .b3savedload{background:#182430;border-color:#2b3743;color:#e7eef5}
+/* dark theme: build screen text */
+:root[data-theme="dark"] #b3title{color:#e7eef5}
+:root[data-theme="dark"] .b3hint{color:#c9d7e4}
+:root[data-theme="dark"] .b3hint b{color:#fff}
+:root[data-theme="dark"] .b3nothree{color:#ffd27a;background:#2a2210;border-color:#4a3a12}
+:root[data-theme="dark"] .b3stephead h4{color:#e7eef5}
+:root[data-theme="dark"] .b3stephead p,
+:root[data-theme="dark"] .b3stepkicker,
+:root[data-theme="dark"] .b3sect span,
+:root[data-theme="dark"] .b3sub,
+:root[data-theme="dark"] .b3mininote,
+:root[data-theme="dark"] .b3slotinfo small,
+:root[data-theme="dark"] .b3flavor .fp,
+:root[data-theme="dark"] .b3flavor .cnt,
+:root[data-theme="dark"] .b3maxmsg,
+:root[data-theme="dark"] .b3eyebrow{color:#a9bac9}
+:root[data-theme="dark"] .b3basecard .tx small,
+:root[data-theme="dark"] .b3sizecard .tx small,
+:root[data-theme="dark"] .b3sauce .tx small{color:#93a5b6}
+:root[data-theme="dark"] .b3basecard .tx b,
+:root[data-theme="dark"] .b3sizecard .tx b,
+:root[data-theme="dark"] .b3sauce .tx b,
+:root[data-theme="dark"] .b3flavor .fn,
+:root[data-theme="dark"] .b3slotinfo b{color:#e7eef5}
+:root[data-theme="dark"] .b3basecard.on .tx b,
+:root[data-theme="dark"] .b3sizecard.on .tx b,
+:root[data-theme="dark"] .b3sauce.on .tx b{color:#fff}
+:root[data-theme="dark"] .b3basecard.on .tx small,
+:root[data-theme="dark"] .b3sizecard.on .tx small,
+:root[data-theme="dark"] .b3sauce.on .tx small{color:#ffd27a}
+:root[data-theme="dark"] .b3histbtn{color:#c9d7e4}
+:root[data-theme="dark"] .b3base{color:#c9d7e4}
+:root[data-theme="dark"] .b3slot.empty{color:#7d8fa1}
+:root[data-theme="dark"] .b3stpbtn{color:#dbe6f0;background:#243040;border-color:#33414f}
+:root[data-theme="dark"] .b3flavor.has{color:#ffd27a}
+:root[data-theme="dark"] .b3rline .rl small,
+:root[data-theme="dark"] .b3plabel{color:#93a5b6}
+.bstamp{font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.2px}
