@@ -313,7 +313,8 @@
   .b3top{padding:9px 11px 6px}
   .b3stage{height:clamp(150px,27vh,255px);margin-left:8px;margin-right:8px;border-radius:20px}
   .b3panel{padding-left:10px;padding-right:10px}
-  .b3foot{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}
+  .b3foot{margin-left:0;margin-right:0;padding-left:14px;padding-right:14px}
+  .b3stepscroll{padding-bottom:22px}
   .b3tools{gap:4px;right:8px;top:8px}
   .b3tools button{width:31px;height:31px;border-radius:10px}
   .b3tools button[data-b3action="serve"]{padding:0 8px 0 6px;font-size:9px}
@@ -545,3 +546,16 @@ body:has(#main.b3-open) .toast.on{transform:translateY(0)}
 /* step content must start below the sticky step bar, never under it */
 .b3stepscroll{scroll-padding-top:10px}
 .b3stepscroll > *:first-child{margin-top:0}
+
+/* dark: review step, action buttons, toast, demo note */
+:root[data-theme="dark"] .b3review{background:#121b25;border-color:#26323e;box-shadow:none}
+:root[data-theme="dark"] .b3rline .rp{color:#fff}
+:root[data-theme="dark"] .b3rline .rp.pending{background:#2a2210;color:#ffd27a}
+:root[data-theme="dark"] .b3actbtn{background:#182430;border-color:#2b3743;color:#e7eef5}
+:root[data-theme="dark"] .b3actbtn svg{color:#ffb020}
+:root[data-theme="dark"] .b3actbtn.warm{background:#2a2210;border-color:#4a3a12;color:#ffd27a}
+:root[data-theme="dark"] .b3actbtn:hover{background:#22303c}
+:root[data-theme="dark"] .toast{background:#1b2734;color:#e7eef5;border:1px solid #2b3743}
+:root[data-theme="dark"] .b3steps button.on .n{color:#6b4200}
+:root[data-theme="dark"] input[type="number"]{background:#182430;color:#e7eef5;border-color:#2b3743}
+:root[data-theme="dark"] .statusnote[style]{background:#2a2210!important;color:#ffd27a!important;border:1px solid #4a3a12}
