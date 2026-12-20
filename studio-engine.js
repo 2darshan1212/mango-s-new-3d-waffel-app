@@ -318,13 +318,13 @@ function b3addToppings(THREE, root, cfg){
       let spots;
       if (tops.length){
         const a0 = highTop || tops[0], a1 = tops[1] || tops[0];
-        const tilt = 0.62;
+        const tilt = 0.85;
         spots = [];
         for (let i = 0; i < 2; i++){
           const an = i ? a1 : a0;
-          const L = 1.02 - i * 0.08, half = L / 2, dir = i ? 1 : -1;
-          const ax = an.x + dir * 0.12, ay = an.y - 0.05, az = an.z - 0.02;
-          spots.push([ax - dir * half * Math.sin(tilt), ay + half * Math.cos(tilt), az, -dir * tilt, 0.1, 0]);
+          const L = 0.76 - i * 0.06, half = L / 2, dir = i ? 1 : -1;
+          const ax = an.x + dir * 0.10, ay = an.y - 0.17, az = an.z - 0.02;
+          spots.push([ax + dir * half * Math.sin(tilt), ay + half * Math.cos(tilt), az, -dir * tilt, 0, 0, L]);
         }
       } else if (label === "sundae"){
         spots = [[0.40, topY + 0.20, -0.22, -0.26, 0.1, 0.42], [-0.42, topY + 0.18, -0.10, 0.32, -0.12, 0.42]];
@@ -335,9 +335,9 @@ function b3addToppings(THREE, root, cfg){
         spots = [[0.78, topY + 0.22, -0.62, -0.34, 0.1, 0.42], [-0.78, topY + 0.2, -0.6, 0.32, -0.1, 0.42]];
       }
       spots.forEach((sp, i) => {
-        const roll = b3waferRoll(THREE, 1.02 - i * 0.08, 0.085);
+        const roll = b3waferRoll(THREE, sp[6], 0.085);
         roll.position.set(sp[0], sp[1] + sp[5], sp[2]);
-        roll.rotation.set(sp[4], i * 0.8, sp[3]);
+        roll.rotation.set(sp[4], 0, sp[3]);
         root.add(roll);
       });
       return;
@@ -347,13 +347,12 @@ function b3addToppings(THREE, root, cfg){
       let sticks;
       if (tops.length){
         const a = lowTop || tops[0];
-        const tilt = 0.55;
+        const tilt = 0.95;
         sticks = [];
         for (let i = 0; i < 3; i++){
-          const L = 1.16 - i * 0.1, half = L / 2;
-          const dir = i === 0 ? -1 : (i === 1 ? 0.45 : 1);
-          const ax = a.x + (i - 1) * 0.10, ay = a.y - 0.03, az = a.z - 0.04;
-          sticks.push([ax - dir * half * Math.sin(tilt), ay + half * Math.cos(tilt), az, -dir * tilt, 0.1]);
+          const L = 0.72 - i * 0.05, half = L / 2;
+          const ax = a.x + (i - 1) * 0.20, ay = a.y - 0.08, az = a.z - 0.02 + (i - 1) * 0.10;
+          sticks.push([ax + half * Math.sin(tilt), ay + half * Math.cos(tilt), az, -tilt, 0, L]);
         }
       } else {
         const base = label === "sundae" ? topY - 0.10 : topY + 0.08;
@@ -364,9 +363,9 @@ function b3addToppings(THREE, root, cfg){
         ];
       }
       sticks.forEach((sp, i) => {
-        const stick = b3chocoStick(THREE, 1.16 - i * 0.1, 0.05);
+        const stick = b3chocoStick(THREE, sp[5], 0.05);
         stick.position.set(sp[0], sp[1], sp[2]);
-        stick.rotation.set(sp[4], i * 1.1, sp[3]);
+        stick.rotation.set(0, 0, sp[3]);
         root.add(stick);
       });
       return;
