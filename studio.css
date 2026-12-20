@@ -365,3 +365,6 @@ body:has(#main.b3-open) .toast.on{transform:translateY(0)}
 .b3stepnav{display:none}
 #v-build .b3foot{display:none}
 #v-build.b3-review .b3foot{display:flex}
+
+/* the step bar must show the current step instantly: no fade between states */
+.b3steps button{transition:none}
