@@ -428,7 +428,9 @@ body:has(#main.b3-open) .toast.on{transform:translateY(0)}
 :root[data-theme="dark"] .row .add{background:#22303c;color:#ffc247;border-color:#ffb020}
 :root[data-theme="dark"] .pill.on,
 :root[data-theme="dark"] .chip.on{background:#ffb020;color:#2a1a00;border-color:#ffb020}
-:root[data-theme="dark"] .btn{background:#24405c;color:#fff}
+:root[data-theme="dark"] .btn:not(.mango):not(.ghost){background:#2b4a6a;color:#fff}
+:root[data-theme="dark"] .btn.mango{background:linear-gradient(135deg,#ffb020,#ff9500);color:#2a1a00}
+:root[data-theme="dark"] .btn.ghost{background:transparent;border:1.5px solid #4a6076;color:#e8eef5}
 :root[data-theme="dark"] .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 :root[data-theme="dark"] .paybox{background:#2a2210;border-color:#4a3a12}
 :root[data-theme="dark"] .paybox b{color:#ffd27a}
@@ -522,3 +524,24 @@ body:has(#main.b3-open) .toast.on{transform:translateY(0)}
 :root[data-theme="dark"] .b3rline .rl small,
 :root[data-theme="dark"] .b3plabel{color:#93a5b6}
 .bstamp{font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.2px}
+
+/* same header on the build screen as on the menu (phone) */
+@media (max-width:899px){
+  .app.studio-wide header{padding:10px 14px 11px}
+  .app.studio-wide header .brand{gap:10px;padding-right:48px}
+  .app.studio-wide header .kn{display:block;font-size:10px;margin-bottom:0}
+  .app.studio-wide header .tag{display:inline-block;margin-top:4px;font-size:8.4px;padding:2px 6px}
+  .app.studio-wide header .logo{width:40px;height:40px;flex:0 0 40px}
+  .app.studio-wide header .logo img{width:40px;height:40px}
+  .app.studio-wide header .who h1{font-size:18px;letter-spacing:1.4px;line-height:1.1}
+  .app.studio-wide .gear{top:10px;width:34px;height:34px;font-size:14px;right:12px}
+}
+/* dark theme: scoop slot card and its helper lines */
+:root[data-theme="dark"] .b3slots{background:#182430;border:1px solid #2b3743;border-radius:14px}
+:root[data-theme="dark"] .b3slotinfo b{color:#e7eef5}
+:root[data-theme="dark"] .b3slotinfo small,
+:root[data-theme="dark"] .b3maxmsg,
+:root[data-theme="dark"] .b3mininote{color:#a9bac9}
+/* step content must start below the sticky step bar, never under it */
+.b3stepscroll{scroll-padding-top:10px}
+.b3stepscroll > *:first-child{margin-top:0}

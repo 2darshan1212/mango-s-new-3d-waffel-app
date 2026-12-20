@@ -314,36 +314,43 @@ function b3addToppings(THREE, root, cfg){
       return;
     }
     if (low === "wafer roll"){
-      if (!tops.length) return;
       let spots;
       if (tops.length){
-        const a0 = highTop || tops[0], a1 = tops[1] || tops[0];
-        const tilt = 0.85;
+        /* each roll leans outward from the centre of the scoop cluster */
+        let cx = 0, cz = 0;
+        tops.forEach(t => { cx += t.x; cz += t.z; });
+        cx /= tops.length; cz /= tops.length;
+        const picks = tops.length > 1 ? [highTop || tops[0], tops[1]] : [tops[0], tops[0]];
+        const tilt = 0.85, ct = Math.cos(tilt), st = Math.sin(tilt);
         spots = [];
         for (let i = 0; i < 2; i++){
-          const an = i ? a1 : a0;
-          const L = 0.76 - i * 0.06, half = L / 2, dir = i ? 1 : -1;
-          const ax = an.x + dir * 0.10, ay = an.y - 0.17, az = an.z - 0.02;
-          spots.push([ax + dir * half * Math.sin(tilt), ay + half * Math.cos(tilt), az, -dir * tilt, 0, 0, L]);
+          const an = picks[i];
+          let dx = an.x - cx, dz = an.z - cz, m = Math.hypot(dx, dz);
+          if (m < 0.06){ dx = i ? 1 : -1; dz = 0; m = 1; }   /* one scoop: opposite sides */
+          dx /= m; dz /= m;
+          const L = 0.80 - i * 0.06, half = L / 2;
+          const ax = an.x + dx * 0.10, ay = an.y - 0.26, az = an.z + dz * 0.10;
+          spots.push([ax + dx * half * st, ay + half * ct, az + dz * half * st, dx, dz, L]);
         }
-      } else if (label === "sundae"){
-        spots = [[0.40, topY + 0.20, -0.22, -0.26, 0.1, 0.42], [-0.42, topY + 0.18, -0.10, 0.32, -0.12, 0.42]];
-      } else if (scoopTops.length){
-        spots = [[scoopTops[0].x + 0.36, scoopTops[0].y + 0.16, scoopTops[0].z - 0.04, -0.34, 0.12, 0.42],
-                 [scoopTops[0].x - 0.36, scoopTops[0].y + 0.13, scoopTops[0].z - 0.1, 0.3, -0.1, 0.42]];
       } else {
-        spots = [[0.78, topY + 0.22, -0.62, -0.34, 0.1, 0.42], [-0.78, topY + 0.2, -0.6, 0.32, -0.1, 0.42]];
+        /* no scoops: the rolls rest on the base itself, leaning outward, never floating */
+        const tilt = 0.85, ct = Math.cos(tilt), st = Math.sin(tilt);
+        spots = [];
+        for (let i = 0; i < 2; i++){
+          const dir = i ? 1 : -1, L = 0.74 - i * 0.05, half = L / 2;
+          const bx = dir * 0.34, bz = i ? 0.10 : -0.10;
+          spots.push([bx + dir * half * st, topY + half * ct, bz, dir, 0, L]);
+        }
       }
       spots.forEach((sp, i) => {
-        const roll = b3waferRoll(THREE, sp[6], 0.085);
-        roll.position.set(sp[0], sp[1] + sp[5], sp[2]);
-        roll.rotation.set(sp[4], 0, sp[3]);
+        const roll = b3waferRoll(THREE, sp[5], 0.085);
+        roll.position.set(sp[0], sp[1], sp[2]);
+        roll.quaternion.setFromAxisAngle(new THREE.Vector3(sp[4], 0, -sp[3]).normalize(), 0.85);
         root.add(roll);
       });
       return;
     }
     if (low === "choco sticks"){
-      if (!tops.length) return;
       let sticks;
       if (tops.length){
         const a = lowTop || tops[0];
@@ -355,12 +362,14 @@ function b3addToppings(THREE, root, cfg){
           sticks.push([ax + half * Math.sin(tilt), ay + half * Math.cos(tilt), az, -tilt, 0, L]);
         }
       } else {
-        const base = label === "sundae" ? topY - 0.10 : topY + 0.08;
-        sticks = [
-          [0.22, base + 0.6, -0.35, -0.26, 0.12],
-          [0.05, base + 0.64, -0.42, 0.1, -0.15],
-          [-0.12, base + 0.62, -0.38, 0.3, 0.06]
-        ];
+        /* no scoops: the sticks rest on the base, leaning, all parallel so none crosses */
+        const tilt = 0.95, ct = Math.cos(tilt), st = Math.sin(tilt);
+        sticks = [];
+        for (let i = 0; i < 3; i++){
+          const L = 0.70 - i * 0.05, half = L / 2;
+          const bx = (i - 1) * 0.26, bz = (i - 1) * 0.12;
+          sticks.push([bx + half * st, topY + half * ct, bz, 1, 0, L]);
+        }
       }
       sticks.forEach((sp, i) => {
         const stick = b3chocoStick(THREE, sp[5], 0.05);
