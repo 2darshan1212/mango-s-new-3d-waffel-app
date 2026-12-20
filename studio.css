@@ -356,4 +356,5 @@
   .b3basecard,.b3sizecard,.b3sauce,.b3topping,.b3actbtn,.b3navbtn,.b3addbtn,.b3slot{transition:none}
 }
 
-
+/* toasts sit above the total bar in the studio, never over the price */
+body:has(#main.b3-open) .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
