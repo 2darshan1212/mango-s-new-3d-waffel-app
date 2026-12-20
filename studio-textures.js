@@ -150,23 +150,23 @@ function b3scoopGeo(THREE, seed){
     v.fromBufferAttribute(p, i);
     const nx = v.x / R, ny = v.y / R, nz = v.z / R;
     const az = Math.atan2(nz, nx);
-    /* a hand-scooped ball: broad soft swirl ridges that catch the light */
+    /* a scooped ball: gentle swirl ridges, no melted skirt */
     const swirl = Math.sin(az * 3 + seed * 1.27 + ny * 2.25);
     const fold = Math.sin(az * 2 + seed * 0.81 - ny * 2.9);
-    v.multiplyScalar(1 + swirl * 0.024 + fold * 0.013);
-    /* tiny off-centre crest where the scoop was pulled away */
-    const dx = nx - 0.22, dz = nz + 0.16, dy = ny - 0.82;
-    const crest = Math.exp(-(dx * dx + dz * dz + dy * dy) * 6.5);
-    v.x += crest * R * 0.07;
-    v.z -= crest * R * 0.05;
-    v.y += crest * R * 0.05;
-    /* domed top, resting on a flattened base with a softly flared skirt */
-    v.y *= 0.94;
-    const cut = -R * 0.60;
+    v.multiplyScalar(1 + swirl * 0.014 + fold * 0.007);
+    /* small crest where the scoop was pulled away, near the top */
+    const dx = nx - 0.20, dz = nz + 0.14, dy = ny - 0.86;
+    const crest = Math.exp(-(dx * dx + dz * dz + dy * dy) * 7.5);
+    v.x += crest * R * 0.035;
+    v.z -= crest * R * 0.025;
+    v.y += crest * R * 0.03;
+    /* slightly domed, flat-ish base so it sits on a surface without sinking */
+    v.y *= 0.96;
+    const cut = -R * 0.72;
     if (v.y < cut){
       const over = cut - v.y;
-      v.y = cut - over * 0.26;
-      const flare = 1 + over * 1.15;
+      v.y = cut - over * 0.18;
+      const flare = 1 + over * 0.20;
       v.x *= flare; v.z *= flare;
     }
     p.setXYZ(i, v.x, v.y, v.z);

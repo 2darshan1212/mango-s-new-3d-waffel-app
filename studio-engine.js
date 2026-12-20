@@ -272,7 +272,7 @@ function b3addToppingScatter(THREE, root, name, ti, opts){
 function b3addToppings(THREE, root, cfg){
   const topY = cfg.topY, maxR = cfg.maxR, label = cfg.kind;
   const scoopTops = cfg.scoopTops || [];
-  const tops = label === "sundae" ? scoopTops : [];
+  const tops = scoopTops;
   const highTop = tops.length ? tops.reduce((a, b) => (b.y > a.y ? b : a), tops[0]) : null;
   const lowTop = tops.length ? tops.reduce((a, b) => (b.y < a.y ? b : a), tops[0]) : null;
   B.toppings.forEach((name, ti) => {
@@ -314,13 +314,18 @@ function b3addToppings(THREE, root, cfg){
       return;
     }
     if (low === "wafer roll"){
+      if (!tops.length) return;
       let spots;
       if (tops.length){
         const a0 = highTop || tops[0], a1 = tops[1] || tops[0];
-        spots = [
-          [a0.x - 0.22, a0.y + 0.30, a0.z - 0.06, -0.32, 0.12, 0],
-          [a1.x + 0.24, a1.y + 0.26, a1.z - 0.08, 0.30, -0.10, 0]
-        ];
+        const tilt = 0.62;
+        spots = [];
+        for (let i = 0; i < 2; i++){
+          const an = i ? a1 : a0;
+          const L = 1.02 - i * 0.08, half = L / 2, dir = i ? 1 : -1;
+          const ax = an.x + dir * 0.12, ay = an.y - 0.05, az = an.z - 0.02;
+          spots.push([ax - dir * half * Math.sin(tilt), ay + half * Math.cos(tilt), az, -dir * tilt, 0.1, 0]);
+        }
       } else if (label === "sundae"){
         spots = [[0.40, topY + 0.20, -0.22, -0.26, 0.1, 0.42], [-0.42, topY + 0.18, -0.10, 0.32, -0.12, 0.42]];
       } else if (scoopTops.length){
@@ -338,14 +343,18 @@ function b3addToppings(THREE, root, cfg){
       return;
     }
     if (low === "choco sticks"){
+      if (!tops.length) return;
       let sticks;
       if (tops.length){
         const a = lowTop || tops[0];
-        sticks = [
-          [a.x + 0.15, a.y + 0.38, a.z - 0.15, -0.24, 0.12],
-          [a.x, a.y + 0.42, a.z - 0.19, 0.1, -0.14],
-          [a.x - 0.13, a.y + 0.36, a.z - 0.12, 0.27, 0.06]
-        ];
+        const tilt = 0.55;
+        sticks = [];
+        for (let i = 0; i < 3; i++){
+          const L = 1.16 - i * 0.1, half = L / 2;
+          const dir = i === 0 ? -1 : (i === 1 ? 0.45 : 1);
+          const ax = a.x + (i - 1) * 0.10, ay = a.y - 0.03, az = a.z - 0.04;
+          sticks.push([ax - dir * half * Math.sin(tilt), ay + half * Math.cos(tilt), az, -dir * tilt, 0.1]);
+        }
       } else {
         const base = label === "sundae" ? topY - 0.10 : topY + 0.08;
         sticks = [
@@ -812,14 +821,14 @@ const B3_EASE = {
 };
 const B3_LAYOUT = {
   waffle: {
-    1: [[0, 0.735, 0, 0.88]],
-    2: [[-0.44, 0.715, 0.08, 0.82], [0.44, 0.715, -0.06, 0.82]],
-    3: [[0, 0.845, -0.26, 0.80], [-0.53, 0.715, 0.30, 0.76], [0.53, 0.715, 0.28, 0.76]]
+    1: [[0, 0.860, 0, 0.88]],
+    2: [[-0.46, 0.830, 0.08, 0.82], [0.46, 0.830, -0.06, 0.82]],
+    3: [[0, 0.975, -0.24, 0.80], [-0.55, 0.800, 0.30, 0.76], [0.55, 0.800, 0.28, 0.76]]
   },
   sundae: {
-    1: [[0, 2.24, 0, 1.04]],
-    2: [[-0.40, 2.20, 0.07, 0.98], [0.40, 2.20, -0.05, 0.98]],
-    3: [[0, 2.46, -0.15, 0.94], [-0.44, 2.19, 0.19, 0.90], [0.44, 2.19, 0.15, 0.90]]
+    1: [[0, 2.26, 0, 1.04]],
+    2: [[-0.32, 2.24, 0.05, 0.98], [0.32, 2.24, -0.04, 0.98]],
+    3: [[0, 2.50, -0.12, 0.94], [-0.34, 2.22, 0.14, 0.90], [0.34, 2.22, 0.11, 0.90]]
   }
 };
 function b3scoopLayout(kind, count){ return (B3_LAYOUT[kind] && B3_LAYOUT[kind][count]) || []; }
