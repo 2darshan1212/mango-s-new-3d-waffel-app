@@ -829,9 +829,9 @@ const B3_EASE = {
 };
 const B3_LAYOUT = {
   waffle: {
-    1: [[0, 0.860, 0, 0.88]],
-    2: [[-0.46, 0.830, 0.08, 0.82], [0.46, 0.830, -0.06, 0.82]],
-    3: [[0, 0.975, -0.24, 0.80], [-0.55, 0.800, 0.30, 0.76], [0.55, 0.800, 0.28, 0.76]]
+    1: [[0, 0.845, 0, 0.88]],
+    2: [[-0.40, 0.812, 0.06, 0.84], [0.40, 0.812, -0.05, 0.84]],
+    3: [[0, 0.930, -0.16, 0.82], [-0.50, 0.790, 0.26, 0.78], [0.50, 0.790, 0.24, 0.78]]
   },
   sundae: {
     1: [[0, 2.26, 0, 1.04]],
@@ -936,6 +936,7 @@ function b3syncScoops(THREE, names){
     m.castShadow = true; m.receiveShadow = true;
     m.userData.scoop = name; m.userData.slot = i;
     b3.parts.scoops.add(m);
+    if (typeof b3addChips === "function") b3addChips(THREE, m, name, seed);
     const fromPos = toPos.clone();
     fromPos.y += kind === "waffle" ? 0.30 : 0.24;
     fromPos.z += 0.05;
