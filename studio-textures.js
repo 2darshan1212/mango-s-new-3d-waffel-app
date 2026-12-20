@@ -204,6 +204,10 @@ function b3scoopGeo(THREE, seed, sharp){
     cols[i * 3] = shade; cols[i * 3 + 1] = shade; cols[i * 3 + 2] = shade;
   }
   g.setAttribute("color", new THREE.BufferAttribute(cols, 3));
+  /* every scoop gets the same flat bottom line, so seating is identical across flavours */
+  g.computeBoundingBox();
+  const seat = -R * 0.30 - g.boundingBox.min.y;
+  if (Math.abs(seat) > 1e-6) g.translate(0, seat, 0);
   g.computeVertexNormals();
   b3scoopCache[k] = g;
   return g;
