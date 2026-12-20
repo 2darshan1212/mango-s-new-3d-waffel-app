@@ -572,6 +572,7 @@ function b3paintNav(){
     next.textContent = idx < B3_STEPS.length - 1 ? "Next: " + B3_STEPS[idx + 1].label + " →" : "Review →";
   }
   const sc = $("b3stepscroll"); const body = $("b3stepbody");
+  const vb = $("v-build"); if (vb) vb.classList.toggle("b3-review", B.step === "review");
   if (body) body.setAttribute("aria-label", B3_STEPS[idx].heading);
   if (sc && sc._b3step !== B.step){ sc.scrollTop = 0; sc._b3step = B.step; }
 }

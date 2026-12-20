@@ -357,4 +357,11 @@
 }
 
 /* toasts sit above the total bar in the studio, never over the price */
-body:has(#main.b3-open) .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+body:has(#main.b3-open) .toast{top:calc(56px + env(safe-area-inset-top));bottom:auto;left:14px;right:auto;
+  max-width:calc(100% - 168px);transform:translateY(-8px);text-align:left;white-space:normal;line-height:1.35}
+body:has(#main.b3-open) .toast.on{transform:translateY(0)}
+
+/* one way to move between steps: the step bar. total bar only on Review. */
+.b3stepnav{display:none}
+#v-build .b3foot{display:none}
+#v-build.b3-review .b3foot{display:flex}
