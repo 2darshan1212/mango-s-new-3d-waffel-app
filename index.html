@@ -598,16 +598,6 @@ let toastTimer = null;
 function toast(msg){
   const t = $("toast"); t.textContent = msg;
   t.classList.toggle("up", !!($("sheet") && $("sheet").classList.contains("on")));
-  /* one fixed spot per screen: in the studio it sits just under the step bar, outside the
-     3D stage, so it never covers the dessert or the stage controls */
-  const inStudio = $("v-build") && $("v-build").classList.contains("on");
-  const steps = document.querySelector("#v-build .b3steps");
-  if (inStudio && steps && steps.getBoundingClientRect().height){
-    const r = steps.getBoundingClientRect();
-    t.style.setProperty("--toast-top", Math.round(r.bottom + 10) + "px");
-  } else {
-    t.style.removeProperty("--toast-top");
-  }
   t.classList.add("on");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2600);
 }
