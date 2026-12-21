@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#132848">
-<meta name="build" content="20 Dec 2026, 11:09 pm IST · build 17">
+<meta name="build" content="21 Dec 2026, 11:05 am IST · build 20">
 <link rel="apple-touch-icon" sizes="180x180" href="logo/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="MANGO'S">
 <title>MANGO'S — QR order (demo)</title>
@@ -1213,6 +1213,12 @@ function setTheme(t){
   if (m) m.setAttribute("content", v === "dark" ? "#0e1720" : "#22303f");
 }
 
+/* the build number lives in one place only: the meta tag in <head> */
+function buildStamp(){
+  const m = document.querySelector('meta[name="build"]');
+  return m ? m.getAttribute("content") : "unknown";
+}
+
 /* ================= settings ================= */
 function openSettings(){
   const cfg = sbConfig();
@@ -1221,7 +1227,7 @@ function openSettings(){
   openSheet("Settings",
     '<div class="setrow"><b>Counter screen (owner)</b><button class="btn sm" id="setOwner">Open</button></div>' +
     '<div class="setrow"><b>Theme</b><span class="seg"><button id="thLight" class="' + (th === "light" ? "on" : "") + '">Light</button><button id="thDark" class="' + (th === "dark" ? "on" : "") + '">Dark</button></span></div>' +
-    '<div class="shopbox"><b>MANGO\'S</b><p>#5, Deeksha Arcade, 2nd Cross, Chanukya Layout, Nagawara, Bengaluru 560045</p><p>Demo build by Darshan &middot; not MANGO\'S official app</p><p class="bstamp">Build: 20 Dec 2026, 7:05 pm IST · build 9</p></div>' +
+    '<div class="shopbox"><b>MANGO\'S</b><p>#5, Deeksha Arcade, 2nd Cross, Chanukya Layout, Nagawara, Bengaluru 560045</p><p>Demo build by Darshan &middot; not MANGO\'S official app</p><p class="bstamp">Build: ' + esc(buildStamp()) + '</p></div>' +
     '<div class="paybox" style="margin-bottom:12px"><b>Orders: ' + (demo ? "demo mode" : "connected to your Supabase project") + '</b><p>' +
       (demo ? "Orders are saved in this browser only, on this device. That is the default: the demo works the moment you open the link, with nothing to set up."
             : "Orders go to the Supabase table you set up, so the counter screen reads them from there.") + '</p></div>' +
